@@ -1,0 +1,84 @@
+<!-- eslint-disable @angular-eslint/template/prefer-control-flow -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Registro de Estudiante</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form #formulario="ngForm" (ngSubmit)="onSubmit(formulario)">
+    <ion-list>
+
+      <ion-item>
+        <ion-input
+          label="Nombre completo"
+          labelPlacement="floating"
+          type="text"
+          name="nombre"
+          [(ngModel)]="estudiante.nombre"
+          #nombre="ngModel"
+          required>
+        </ion-input>
+      </ion-item>
+      <ion-note color="danger" class="ion-padding-start" *ngIf="nombre.invalid && nombre.touched">
+        El nombre completo es obligatorio
+      </ion-note>
+
+      <ion-item>
+        <ion-input
+          label="Correo institucional"
+          labelPlacement="floating"
+          type="email"
+          name="correo"
+          [(ngModel)]="estudiante.correo"
+          #correo="ngModel"
+          pattern="^[a-zA-Z0-9._%+-]+@universidad\.edu\.ec$"
+          required>
+        </ion-input>
+      </ion-item>
+      <ion-note color="danger" class="ion-padding-start" *ngIf="correo.invalid && correo.touched">
+        Ingrese un correo válido que termine en @universidad.edu.ec
+      </ion-note>
+
+      <ion-item>
+        <ion-input
+          label="Carrera"
+          labelPlacement="floating"
+          type="text"
+          name="carrera"
+          [(ngModel)]="estudiante.carrera"
+          #carrera="ngModel"
+          required>
+        </ion-input>
+      </ion-item>
+      <ion-note color="danger" class="ion-padding-start" *ngIf="carrera.invalid && carrera.touched">
+        La carrera es obligatoria
+      </ion-note>
+
+      <ion-item>
+        <ion-input
+          label="Semestre (1 al 10)"
+          labelPlacement="floating"
+          type="number"
+          name="semestre"
+          [(ngModel)]="estudiante.semestre"
+          #semestre="ngModel"
+          pattern="^([1-9]|10)$"
+          required>
+        </ion-input>
+      </ion-item>
+      <ion-note color="danger" class="ion-padding-start" *ngIf="semestre.invalid && semestre.touched">
+        El semestre debe ser un número del 1 al 10
+      </ion-note>
+
+    </ion-list>
+
+    <ion-button
+      type="submit"
+      expand="block"
+      class="ion-margin-top"
+      [disabled]="formulario.invalid">
+      Registrar
+    </ion-button>
+  </form>
+</ion-content>
